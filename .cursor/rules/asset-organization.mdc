@@ -1,0 +1,36 @@
+---
+description: Keep feature images in the global app asset catalog, grouped by feature
+alwaysApply: true
+---
+
+# Asset organization
+
+Keep every feature image in the app-level asset catalog `App/Resources/Assets.xcassets`. Inside that catalog, create one folder per feature, named after the feature module.
+
+```
+App/Resources/Assets.xcassets/
+  AppIcon.appiconset/
+  AccentColor.colorset/
+  FeatureDiscover/
+    discover-kyle.imageset/
+    discover-maya.imageset/
+  FeatureBrowse/
+    bmw-5-series.imageset/
+    ford-ka.imageset/
+```
+
+- Put images used by a feature in `App/Resources/Assets.xcassets/Feature<Name>/`. For example, FeatureDiscover images go in `App/Resources/Assets.xcassets/FeatureDiscover/`.
+- Do not store feature images in `Packages/SampleAppiOSModules/Sources/Feature*/Resources`.
+- Leave each feature folder without "Provides Namespace", so the image is loaded by its asset name, such as `discover-kyle`.
+- Load these images from the app bundle:
+
+```swift
+// Bad: image stored in and loaded from the feature module
+Image(profile.imageName, bundle: .module)
+
+// Good: image stored in App/Resources/Assets.xcassets/FeatureDiscover
+Image(profile.imageName, bundle: .main)
+```
+
+- Keep shared color sets in `Packages/SampleAppiOSModules/Sources/DesignSystem/Resources/Colors.xcassets`.
+- Keep the app icon and accent color at the root of `App/Resources/Assets.xcassets`.

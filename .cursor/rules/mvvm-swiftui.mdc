@@ -1,0 +1,30 @@
+---
+description: MVVM and SwiftUI conventions for SampleAppiOS views and view models
+globs: **/*View.swift,**/*ViewModel.swift,**/Feature*/**/*.swift,App/**/*.swift
+alwaysApply: false
+---
+
+# MVVM and SwiftUI
+
+Copy FeatureHome: [HomeViewModel.swift](../../Packages/SampleAppiOSModules/Sources/FeatureHome/HomeViewModel.swift) and [HomeView.swift](../../Packages/SampleAppiOSModules/Sources/FeatureHome/HomeView.swift). Full rules live in [AGENTS.md](../../AGENTS.md).
+
+- ViewModels are `@MainActor @Observable final class`. Inject protocols in `init`. Expose `ViewState`, not loose booleans.
+- Name user actions as intents: `load() async`, `refresh() async`, `didSelect(_:)`.
+- ViewModels import Observation and Foundation, not SwiftUI.
+- Views own the ViewModel with `@State`. Keep views layout-only. Use DesignSystem tokens, `.task`, and `NavigationStack`.
+- Every view has a `#Preview` with mock dependencies. Previews must not hit the network.
+- Do not use `ObservableObject`, `@Published`, `@StateObject`, or `@ObservedObject`.
+
+```swift
+// Bad
+final class HomeViewModel: ObservableObject {
+    @Published var isLoading = false
+}
+
+// Good
+@MainActor
+@Observable
+final class HomeViewModel {
+    private(set) var state: ViewState<[Item]> = .idle
+}
+```

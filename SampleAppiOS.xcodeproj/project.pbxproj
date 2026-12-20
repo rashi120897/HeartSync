@@ -6,6 +6,17 @@
 	objectVersion = 100;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		0AC1E55F787D469DFF577762 /* FeatureHome in Frameworks */ = {isa = PBXBuildFile; productRef = 00A9F1F0F38033F954A8C383 /* FeatureHome */; };
+		0C6E15608E388FBD0E3F5E02 /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = FEF2E5B49881B6A684C5E723 /* Core */; };
+		24E5E13B8899336362CB4F13 /* Persistence in Frameworks */ = {isa = PBXBuildFile; productRef = E0678F2D9DA4054807D5936D /* Persistence */; };
+		6197630D545152B1C5D258C9 /* Networking in Frameworks */ = {isa = PBXBuildFile; productRef = C5459A5C7B9BC8450D49E1DA /* Networking */; };
+		A06524C4B1CF3DDB41D144A9 /* FeatureBrowse in Frameworks */ = {isa = PBXBuildFile; productRef = 6B05F23F5F8C1A8C62AD8631 /* FeatureBrowse */; };
+		A55D2EBE5FFCCAB6CFF95CF1 /* FeatureDiscover in Frameworks */ = {isa = PBXBuildFile; productRef = B4477916FB949B19D720D71D /* FeatureDiscover */; };
+		B7622405DF3D811676700AE5 /* FeatureSettings in Frameworks */ = {isa = PBXBuildFile; productRef = 3350C33CE6C1CE928A160B54 /* FeatureSettings */; };
+		E9ADC77828EC2D58C4E8154A /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 8120CAAFE1E810F5BD204DF7 /* DesignSystem */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		418A34911CDB150AF2C39BE1 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,11 +38,28 @@
 		1D57985C0FD97C7F955ACED5 /* SampleAppiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SampleAppiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		20CF1809EB4116A89398CF9B /* SampleAppiOSTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SampleAppiOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		776429261D32E714532A8E19 /* SampleAppiOSUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SampleAppiOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AF5A3863C3D4BFDE05075484 /* SampleAppiOSModules */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SampleAppiOSModules; path = Packages/SampleAppiOSModules; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		FA93A5232A4203090B77DAF8 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Config/Debug.xcconfig,
+				Config/Release.xcconfig,
+				Config/Secrets.example.xcconfig,
+				Info.plist,
+			);
+			target = FC39B52D35F08CCC9309763E /* SampleAppiOS */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		8A63A2AE3B47DBEE1374A4BF /* App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				FA93A5232A4203090B77DAF8 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
 			explicitFileTypes = {
 			};
 			explicitFolders = (
@@ -59,6 +87,24 @@
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		3F2ACFF3DC52DEFD9FCF8EC8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0C6E15608E388FBD0E3F5E02 /* Core in Frameworks */,
+				6197630D545152B1C5D258C9 /* Networking in Frameworks */,
+				24E5E13B8899336362CB4F13 /* Persistence in Frameworks */,
+				E9ADC77828EC2D58C4E8154A /* DesignSystem in Frameworks */,
+				0AC1E55F787D469DFF577762 /* FeatureHome in Frameworks */,
+				B7622405DF3D811676700AE5 /* FeatureSettings in Frameworks */,
+				A06524C4B1CF3DDB41D144A9 /* FeatureBrowse in Frameworks */,
+				A55D2EBE5FFCCAB6CFF95CF1 /* FeatureDiscover in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
 		112BD9A1E066816920DE4CF6 /* Products */ = {
 			isa = PBXGroup;
@@ -74,10 +120,19 @@
 			isa = PBXGroup;
 			children = (
 				8A63A2AE3B47DBEE1374A4BF /* App */,
+				FD3A071EA4B70837F47FB1A1 /* Packages */,
 				FC4318692CDC18FF61ED7DAD /* SampleAppiOSTests */,
 				AB6294B6CA968E6299B737D2 /* SampleAppiOSUITests */,
 				112BD9A1E066816920DE4CF6 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		FD3A071EA4B70837F47FB1A1 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				AF5A3863C3D4BFDE05075484 /* SampleAppiOSModules */,
+			);
+			path = Packages;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -132,7 +187,9 @@
 			buildConfigurationList = 3642292770BBD8441C9E2224 /* Build configuration list for PBXNativeTarget "SampleAppiOS" */;
 			buildPhases = (
 				64D88D9B67F5068D417D37B2 /* Sources */,
+				194D033D8DE5F3EC8F04718A /* SwiftLint */,
 				83BFE45208965152F50F4C9D /* Resources */,
+				3F2ACFF3DC52DEFD9FCF8EC8 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -143,6 +200,14 @@
 			);
 			name = SampleAppiOS;
 			packageProductDependencies = (
+				FEF2E5B49881B6A684C5E723 /* Core */,
+				C5459A5C7B9BC8450D49E1DA /* Networking */,
+				E0678F2D9DA4054807D5936D /* Persistence */,
+				8120CAAFE1E810F5BD204DF7 /* DesignSystem */,
+				00A9F1F0F38033F954A8C383 /* FeatureHome */,
+				3350C33CE6C1CE928A160B54 /* FeatureSettings */,
+				6B05F23F5F8C1A8C62AD8631 /* FeatureBrowse */,
+				B4477916FB949B19D720D71D /* FeatureDiscover */,
 			);
 			productName = SampleAppiOS;
 			productReference = 1D57985C0FD97C7F955ACED5 /* SampleAppiOS.app */;
@@ -178,6 +243,9 @@
 			);
 			mainGroup = 83E9D384E191B29668C66100;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D44B27CC90FE5D1E9E7FF79D /* XCLocalSwiftPackageReference "Packages/SampleAppiOSModules" */,
+			);
 			preferredProjectObjectVersion = 100;
 			productRefGroup = 112BD9A1E066816920DE4CF6 /* Products */;
 			projectDirPath = "";
@@ -213,6 +281,28 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		194D033D8DE5F3EC8F04718A /* SwiftLint */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = SwiftLint;
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nif command -v swiftlint >/dev/null 2>&1; then\n  swiftlint lint --strict\nelse\n  echo \"warning: SwiftLint not installed, download from https://github.com/realm/SwiftLint\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		485B8E6A2F359CB281233D2A /* Sources */ = {
@@ -272,6 +362,8 @@
 		};
 		29AF4A6171E1103321EA15DB /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8A63A2AE3B47DBEE1374A4BF /* App */;
+			baseConfigurationReferenceRelativePath = Config/Debug.xcconfig;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -279,7 +371,9 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SampleAppiOS;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -315,6 +409,8 @@
 		};
 		95604BA0BE158C83C67AD75F /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8A63A2AE3B47DBEE1374A4BF /* App */;
+			baseConfigurationReferenceRelativePath = Config/Release.xcconfig;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -322,7 +418,9 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SampleAppiOS;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -539,6 +637,48 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		D44B27CC90FE5D1E9E7FF79D /* XCLocalSwiftPackageReference "Packages/SampleAppiOSModules" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SampleAppiOSModules;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		00A9F1F0F38033F954A8C383 /* FeatureHome */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FeatureHome;
+		};
+		3350C33CE6C1CE928A160B54 /* FeatureSettings */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FeatureSettings;
+		};
+		6B05F23F5F8C1A8C62AD8631 /* FeatureBrowse */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FeatureBrowse;
+		};
+		8120CAAFE1E810F5BD204DF7 /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DesignSystem;
+		};
+		B4477916FB949B19D720D71D /* FeatureDiscover */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FeatureDiscover;
+		};
+		C5459A5C7B9BC8450D49E1DA /* Networking */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Networking;
+		};
+		E0678F2D9DA4054807D5936D /* Persistence */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Persistence;
+		};
+		FEF2E5B49881B6A684C5E723 /* Core */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Core;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 58B81097D357B5C7CB4E9A74 /* Project object */;
 }

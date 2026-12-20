@@ -15,6 +15,9 @@ settings:
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
+packages:
+  SampleAppiOSModules:
+    path: Packages/SampleAppiOSModules
 targets:
   SampleAppiOS:
     type: application
@@ -22,11 +25,39 @@ targets:
     sources:
       - path: App
         type: syncedFolder
+        excludes:
+          - Info.plist
+    configFiles:
+      Debug: App/Config/Debug.xcconfig
+      Release: App/Config/Release.xcconfig
+    info:
+      path: App/Info.plist
+      properties:
+        API_BASE_URL: $(API_BASE_URL)
+        ENVIRONMENT_NAME: $(ENVIRONMENT_NAME)
+    dependencies:
+      - package: SampleAppiOSModules
+        product: Core
+      - package: SampleAppiOSModules
+        product: Networking
+      - package: SampleAppiOSModules
+        product: Persistence
+      - package: SampleAppiOSModules
+        product: DesignSystem
+      - package: SampleAppiOSModules
+        product: FeatureHome
+      - package: SampleAppiOSModules
+        product: FeatureSettings
+      - package: SampleAppiOSModules
+        product: FeatureBrowse
+      - package: SampleAppiOSModules
+        product: FeatureDiscover
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.company.sampleappios
         PRODUCT_NAME: SampleAppiOS
         GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: App/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: SampleAppiOS
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
@@ -40,6 +71,17 @@ targets:
         ENABLE_PREVIEWS: YES
         SWIFT_EMIT_LOC_STRINGS: YES
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    postCompileScripts:
+      - name: SwiftLint
+        basedOnDependencyAnalysis: false
+        script: |
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          if command -v swiftlint >/dev/null 2>&1; then
+            swiftlint lint --strict
+          else
+            echo "warning: SwiftLint not installed, download from https://github.com/realm/SwiftLint"
+          fi
     scheme:
       testTargets:
         - SampleAppiOSTests

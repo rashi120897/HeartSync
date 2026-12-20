@@ -1,0 +1,30 @@
+# Opt-in rules required by AGENTS.md
+opt_in_rules:
+  - force_unwrapping
+  - force_try
+  - explicit_init
+  - sorted_imports
+
+# swift-format keeps trailing commas in multiline collections.
+disabled_rules:
+  - trailing_comma
+
+included:
+  - App
+  - SampleAppiOSTests
+  - SampleAppiOSUITests
+  - Packages
+
+excluded:
+  - .build
+  - DerivedData
+  - SampleAppiOS.xcodeproj
+  - "**/.build"
+  - "**/DerivedData"
+  - "**/GeneratedAssetSymbols.swift"
+
+line_length:
+  warning: 120
+  error: 200
+
+reporter: xcode

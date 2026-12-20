@@ -1,0 +1,25 @@
+---
+description: SampleAppiOS module boundaries and where new code belongs
+alwaysApply: true
+---
+
+# Architecture
+
+Follow [AGENTS.md](../../AGENTS.md) and [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md). FeatureHome is the reference feature.
+
+- Put feature code in `Packages/SampleAppiOSModules`. Keep `App/` for entry point, `AppContainer`, and shell wiring.
+- `Core` depends on nothing. `Networking` and `Persistence` depend only on `Core`.
+- `Feature*` targets depend on `Core` and `DesignSystem`. They use service protocols, never Networking or Persistence types.
+- Feature targets never import each other. Cross-feature navigation goes through `RootView`.
+- Only the App target creates concrete types such as `URLSessionAPIClient` and `RemoteItemRepository`.
+- Do not hand-edit `SampleAppiOS.xcodeproj/project.pbxproj`. Change `project.yml` and run `xcodegen generate`.
+
+```swift
+// Bad: FeatureHome talks to a concrete networking type
+import Networking
+let repository = RemoteItemRepository(client: client)
+
+// Good: FeatureHome depends on the Core protocol
+import Core
+init(repository: any ItemRepository)
+```

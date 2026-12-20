@@ -1,0 +1,13 @@
+{
+  "images" : [
+    {
+      "filename" : "bmw-5-series.png",
+      "idiom" : "universal",
+      "scale" : "2x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

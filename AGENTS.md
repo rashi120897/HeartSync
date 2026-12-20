@@ -2,6 +2,14 @@
 
 Rules for any AI agent working in this repository. Read this file fully before making changes.
 
+This file is the source of truth. Cursor also loads project rules and skills:
+
+- `.cursor/rules/architecture.mdc` — module boundaries, always applied
+- `.cursor/rules/mvvm-swiftui.mdc` — View and ViewModel conventions for matching Swift files
+- `.cursor/rules/asset-organization.mdc` — feature images in the global app asset catalog, grouped by feature
+- `.agents/skills/ios-code-review/SKILL.md` — review a change, then run lint, build, and test
+- `.agents/skills/add-feature/SKILL.md` — add a feature by copying FeatureHome
+
 ## Project
 
 - App name: SampleAppiOS
